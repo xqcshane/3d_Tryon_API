@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "path": "/rig",
+  "request": {
+    "contentType": "multipart/form-data",
+    "fields": {
+      "avatar": {"type": "File", "required": true, "maxBytes": 134217728, "example": "S30_F017_avatar.glb"},
+      "garment": {"type": "File", "required": true, "maxBytes": 134217728, "example": "S30_F017_draped.glb"}
+    }
+  },
+  "responses": {
+    "200": {"contentType": "model/gltf-binary", "bodyType": "Blob", "filename": "rigged.glb"},
+    "413": {"contentType": "application/json", "example": {"detail": "Maximum 128 MiB per GLB"}},
+    "422": {
+      "contentType": "application/json",
+      "examples": [
+        {"detail": "Invalid or unsupported GLB. Check body skin and static garment."},
+        {"detail": [{"type": "missing", "loc": ["body", "garment"], "msg": "Field required", "input": null}]}
+      ]
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # EasyWear GLB 自动蒙皮 API
 
+[前端接口与输入输出示例](docs/api-demo.md) · [接口字段 JSON](docs/rig-fields.json)
+
+HTTP 接口在 `main.py`，自动蒙皮实现在 `algorithms/rig.py`。后续算法可在 `algorithms/` 下新增模块。
+
 需要 Bash、Docker 和支持 `--wait` 与 `--wait-timeout` 的 Compose v2。在仓库目录执行
 
 ```sh

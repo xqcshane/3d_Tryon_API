@@ -4,14 +4,19 @@ from pathlib import Path
 import numpy as np
 from fastapi.testclient import TestClient
 from main import app
-from rig import GLB
+from algorithms.rig import GLB
 
 avatar, garment, output = map(Path, sys.argv[1:])
 with TestClient(app) as client:
-    assert client.get("/health").status_code == 200
-    assert client.post("/rig", files={"avatar": b"x", "garment": b"x"}).status_code == 422
+    assert client.get("/health").json() == {"status": "ok"}
+    missing = client.post("/rig", files={"avatar": b"x"})
+    assert missing.status_code == 422 and missing.json()["detail"][0]["loc"] == ["body", "garment"]
+    invalid = client.post("/rig", files={"avatar": b"x", "garment": b"x"})
+    assert invalid.status_code == 422 and isinstance(invalid.json()["detail"], str)
     response = client.post("/rig", files={"avatar": avatar.read_bytes(), "garment": garment.read_bytes()})
     response.raise_for_status()
+    assert response.headers["content-type"] == "model/gltf-binary"
+    assert response.headers["content-disposition"] == 'attachment; filename="rigged.glb"'
     g = GLB(response.content)
     original = GLB(garment.read_bytes())
     count = 0

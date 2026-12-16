@@ -1,5 +1,8 @@
 *
 !main.py
-!rig.py
+!algorithms/
+!algorithms/**
+**/__pycache__/
+**/*.glb
 !requirements.txt
 !Dockerfile

@@ -2,7 +2,7 @@ import struct
 from threading import Lock
 from fastapi import FastAPI, UploadFile, HTTPException, Response
 from numpy.linalg import LinAlgError
-from rig import transfer
+from algorithms.rig import transfer
 
 app = FastAPI(title="EasyWear GLB Rigging")
 lock = Lock()
