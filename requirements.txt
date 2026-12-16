@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+fastapi==0.168.1
+python-multipart==0.0.34
+uvicorn==0.57.0

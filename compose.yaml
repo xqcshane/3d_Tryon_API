@@ -1,0 +1,6 @@
+services:
+  rig:
+    build: .
+    ports:
+      - "5577:5577"
+    restart: unless-stopped

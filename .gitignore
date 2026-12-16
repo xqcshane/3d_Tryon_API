@@ -1,0 +1,3 @@
+.deps/
+*.glb
+__pycache__/
