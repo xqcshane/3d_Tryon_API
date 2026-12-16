@@ -1,11 +1,12 @@
 # EasyWear GLB 自动蒙皮 API
 
-需要 Docker 和 Compose v2。在仓库目录执行
+需要 Bash、Docker 和支持 `--wait` 与 `--wait-timeout` 的 Compose v2。在仓库目录执行
 
 ```sh
-docker compose up -d --build
-curl http://localhost:5577/health
+bash deploy.sh
 ```
+
+脚本自动构建、后台启动并等待容器健康检查，启动等待上限为 120 秒。更新代码后可再次执行。部署到远程服务器时，把 localhost 换成服务器地址。
 
 打开 http://localhost:5577/docs 可直接上传。也可用下列命令（Windows PowerShell 用 curl.exe）。
 
